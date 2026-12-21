@@ -211,7 +211,9 @@ a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible
 
 @media(max-width:880px){
   .hero-grid{grid-template-columns:1fr;gap:26px}
-  .hero-stage{max-width:330px;margin:0 auto;order:-1}
+  /* an explicit width: auto margins on a grid item cancel stretch, and every
+     child here is absolute, so a max-width alone collapses the stage to 0 */
+  .hero-stage{width:min(330px,78vw);max-width:none;margin:0 auto;order:-1}
   .cube-row{grid-template-columns:repeat(2,1fr)}
   .facts,.testi-grid{grid-template-columns:1fr}
   .ing-scene{height:220vh} .blend-scene{height:200vh} .journey{height:420vh}
