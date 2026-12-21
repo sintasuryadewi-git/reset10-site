@@ -26,44 +26,45 @@ body.alt{--serif:"Instrument Serif",Georgia,serif}
 .sw button[aria-pressed="true"]{background:var(--amber);color:#2A2126}
 
 /* --- one chapter = one full colour field --- */
-.ch{position:relative;height:100svh;overflow:hidden;isolation:isolate}
+/* On a phone the frame is portrait, so the split is horizontal: words in the
+   upper band, the object filling the lower band and cropped by the edge. */
+.ch{position:relative;height:100svh;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-rows:auto 1fr}
 .ch.dark{background:var(--dark);color:#fff}
 .ch.cream{background:var(--cream);color:#241C20}
 .ch.clay{background:#7C3B23;color:#fff}
 
-/* fixed chrome, deliberately tiny */
 .bar{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;
-  padding:18px 18px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
-.bar .lock{font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none;opacity:1}
+  padding:18px 18px 0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.bar .lock{font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none;opacity:.95}
 .bar .lock i{font-style:italic;opacity:.6;font-size:12px}
 
-/* the object: huge, low, cropped by the frame */
-.obj{position:absolute;z-index:1;left:50%;bottom:-6%;transform:translateX(-50%);
-  width:108%;max-width:none;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
-.ch.cream .obj{filter:drop-shadow(0 32px 48px rgba(60,40,30,.22))}
-.obj.left{left:-6%;transform:none;width:86%}
-.obj.small{width:72%;bottom:-2%}
-
-/* the type block: tucked to one side, never centred */
-.copy{position:absolute;z-index:3;bottom:16%;left:22px;right:40%;}
-.copy.right{left:auto;right:22px;left:38%;text-align:right}
-.eyebrow{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;
-  opacity:.74;margin-bottom:10px}
+/* the words: upper band, hard left, never centred */
+.copy{grid-row:1;z-index:3;padding:84px 22px 0;max-width:19.5rem}
+.copy.right{margin-left:auto;text-align:right;padding-right:22px}
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.72;margin-bottom:12px}
 .copy.right .eyebrow{justify-content:flex-end}
-.eyebrow s{width:14px;height:1px;background:var(--amber);display:block;text-decoration:none}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,13vw,3.6rem);line-height:.92;margin:0;letter-spacing:-.01em}
+.eyebrow s{width:16px;height:1px;background:var(--amber);display:block;text-decoration:none}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,11.5vw,3.1rem);line-height:.95;margin:0;letter-spacing:-.012em}
 h2 em{display:block;font-style:italic;color:var(--amber);font-weight:400}
 .ch.cream h2 em{color:#B4612C}
-.copy p{font-size:11.5px;line-height:1.55;opacity:.68;margin:14px 0 0;max-width:30ch}
-.copy.right p{margin-left:auto}
+.copy p{font-size:11.5px;line-height:1.6;opacity:.62;margin:14px 0 0}
 
-/* the persistent index, always the same spot */
-.idx{position:absolute;z-index:4;right:16px;top:50%;transform:translateY(-50%);text-align:right;opacity:.6}
-.idx b{font-family:var(--serif);font-size:13px;font-weight:500;display:block;letter-spacing:.05em}
+/* the object: fills the lower band, cropped by the bottom edge */
+.stage{grid-row:2;position:relative;z-index:1}
+.obj{position:absolute;bottom:-4%;left:50%;transform:translateX(-50%);height:112%;width:auto;
+  filter:drop-shadow(0 30px 44px rgba(0,0,0,.42))}
+.ch.cream .obj{filter:drop-shadow(0 26px 40px rgba(60,40,30,.2))}
+.obj.l{left:2%;transform:none;height:96%}
+.obj.r{left:auto;right:-6%;transform:none;height:62%}
+
+.idx{position:absolute;z-index:4;right:15px;top:50%;transform:translateY(-50%);text-align:right;opacity:.55}
+.idx b{font-family:var(--serif);font-size:12px;font-weight:500;display:block;letter-spacing:.05em}
 .idx .ticks{display:flex;flex-direction:column;gap:4px;align-items:flex-end;margin:9px 0}
-.idx .ticks i{display:block;width:12px;height:1.5px;background:currentColor;opacity:.3}
-.idx .ticks i.on{opacity:1;background:var(--amber);width:20px}
-.idx small{font-size:9px;letter-spacing:.12em}
+.idx .ticks i{display:block;width:11px;height:1.5px;background:currentColor;opacity:.3}
+.idx .ticks i.on{opacity:1;background:var(--amber);width:19px}
+.idx small{font-size:8.5px;letter-spacing:.12em}
 
 .note{background:#15110f;color:#CDBFB4;font-size:13px;line-height:1.6;padding:34px 22px 120px}
 .note b{color:#fff;font-family:var(--serif);font-size:17px;font-weight:500;display:block;margin-bottom:8px}
@@ -73,35 +74,37 @@ h2 em{display:block;font-style:italic;color:var(--amber);font-weight:400}
 
 <section class="ch dark">
   <div class="bar"><span class="lock">Pasar Anak Buah <i>beku</i></span><span>01 — Ritual</span></div>
-  <img class="obj" src="assets/img/01_hero/hero-glass.webp" alt="">
   <div class="copy">
     <span class="eyebrow"><s></s>Program · 10 hari</span>
     <h2>Sepuluh hari.<em>Satu reset.</em></h2>
     <p>Buah beku utuh, satu pack tiap pagi. Gunting, tuang, blender tiga puluh detik.</p>
   </div>
+  <div class="stage"><img class="obj" src="assets/img/01_hero/hero-glass.webp" alt=""></div>
   <div class="idx"><b>001</b><span class="ticks"><i class="on"></i><i></i><i></i></span><small>01/03</small></div>
 </section>
 
 <section class="ch cream">
   <div class="bar"><span class="lock">Pasar Anak Buah <i>beku</i></span><span>02 — Bahan</span></div>
-  <img class="obj left" src="assets/img/02_ingredients/core/nanas-utuh.webp" alt="">
-  <img class="obj small" style="left:auto;right:-10%;transform:none;width:58%;bottom:4%" src="assets/img/02_ingredients/green/mentimun.webp" alt="">
   <div class="copy right">
     <span class="eyebrow"><s></s>25+ bahan utuh</span>
     <h2>Buah utuh,<em>bukan bubuk.</em></h2>
-    <p>Ditakar jadi sepuluh resep. Tanpa gula tambahan, tanpa pengawet, tanpa perisa.</p>
+    <p>Ditakar jadi sepuluh resep. Tanpa gula tambahan, tanpa pengawet.</p>
+  </div>
+  <div class="stage">
+    <img class="obj l" src="assets/img/02_ingredients/core/nanas-utuh.webp" alt="">
+    <img class="obj r" src="assets/img/02_ingredients/green/mentimun.webp" alt="">
   </div>
   <div class="idx"><b>002</b><span class="ticks"><i></i><i class="on"></i><i></i></span><small>02/03</small></div>
 </section>
 
 <section class="ch clay">
   <div class="bar"><span class="lock">Pasar Anak Buah <i>beku</i></span><span>03 — Hari ketiga</span></div>
-  <img class="obj" src="assets/img/05_glasses/gelas-matahari.webp" alt="">
   <div class="copy">
     <span class="eyebrow"><s></s>131 kkal · tanpa gula</span>
     <h2>Hari ketiga.<em>Mango Sunrise.</em></h2>
     <p>Nanas, melon, wortel, jahe, kurma. Satu pack, satu gelas, satu pagi.</p>
   </div>
+  <div class="stage"><img class="obj" src="assets/img/05_glasses/gelas-matahari.webp" alt=""></div>
   <div class="idx"><b>003</b><span class="ticks"><i></i><i></i><i class="on"></i></span><small>03/03</small></div>
 </section>
 
