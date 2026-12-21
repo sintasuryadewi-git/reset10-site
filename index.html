@@ -2,12 +2,12 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reset 10 Hari — Pasar Anak Buah</title>
 <meta name="description" content="Sepuluh smoothie beku real food, satu untuk tiap hari. Gunting, tuang, blender 30 detik. Tanpa gula tambahan, tanpa pengawet, halal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -16,51 +16,52 @@
      1) wa (62...)  2) price  3) gambar QRIS di bagian #pesan
 ============================================================= -->
 
-<div class="intro" id="intro" aria-hidden="true"><span class="intro-frost"></span></div>
+<div class="strip">Panduan 10 hari <b>gratis</b> &nbsp;·&nbsp; dikirim beku ke <b>seluruh Indonesia</b></div>
 
-<div class="strip">Panduan konsumsi 10 hari <b>gratis</b> &nbsp;·&nbsp; Dikirim beku ke <b>seluruh Indonesia</b></div>
-
-<header>
-  <div class="wrap nav">
-    <div class="brand"><span class="mark"></span><span>Pasar Anak Buah</span></div>
-    <a href="#pesan" class="btn btn-glow">Pesan Sekarang</a>
+<header id="hdr">
+  <div class="wrap nav" id="nav">
+    <a href="#top" class="brand">Pasar Anak Buah <i>beku</i></a>
+    <a href="#pesan" class="navlink">Pesan</a>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero" data-scene>
-  <div class="bigword"><span>RESET</span></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow reveal d1">Program Reset · 10 Hari</span>
-      <h1 class="reveal d2">10 hari. <em>Reset</em> dari dalam.</h1>
-      <p class="sub reveal d3">Sepuluh smoothie beku real food — satu untuk tiap hari. Gunting, tuang, blender 30 detik. Tanpa gula tambahan, tanpa ribet.</p>
-      <div class="cta-row reveal d4">
-        <a href="#pesan" class="btn btn-glow">Mulai Reset 10 Hari →</a>
-        <a href="#ritual" class="btn btn-ghost">Lihat caranya</a>
-      </div>
-      <div class="trust reveal d5">
-        <span><i></i>Halal</span><span><i></i>Tanpa gula tambahan</span>
-        <span><i></i>Tanpa pengawet</span><span><i></i>Awet 6 bulan</span>
-      </div>
-    </div>
+<!-- the chapter index stays pinned to the right edge the whole way down -->
+<div class="idx" id="idx" aria-hidden="true">
+  <b id="idxNum">001</b>
+  <span class="ticks" id="idxTicks"></span>
+  <small id="idxOf">01/06</small>
+</div>
 
-    <!-- 3D stage; the 2D layer below is what shows if WebGL is unavailable -->
-    <div class="hero-stage" id="stage3d">
-      <div class="fallback2d">
-        <span class="glass-wrap"><span class="fl" style="--fdur:5.6s;--fdy:-20px"><img class="glass" src="assets/img/01_hero/hero-glass.webp" alt="Segelas smoothie segar" style="--fy:70px;--del:.45s"></span></span>
-        <span class="orbit o1" style="--d:54px;--r:-14deg"><span class="fl" style="--fdur:4.4s;--fdy:-34px;--fdx:12px;--fdr:10deg"><img src="assets/img/02_ingredients/core/nanas-potong.webp" alt="" style="--fx:-160px;--fy:-90px;--fr:-40deg;--del:.70s"></span></span>
-        <span class="orbit o2" style="--d:-38px;--r:10deg"><span class="fl" style="--fdur:5.2s;--fdy:28px;--fdx:-14px;--fdr:-9deg"><img src="assets/img/02_ingredients/berry/stroberi.webp" alt="" style="--fx:150px;--fy:-80px;--fr:35deg;--del:.84s"></span></span>
-        <span class="orbit o3" style="--d:44px;--r:12deg"><span class="fl" style="--fdur:4.8s;--fdy:-30px;--fdx:16px;--fdr:8deg"><img src="assets/img/02_ingredients/green/mentimun.webp" alt="" style="--fx:-150px;--fy:90px;--fr:-30deg;--del:.98s"></span></span>
-        <span class="orbit o4" style="--d:-50px;--r:-8deg"><span class="fl" style="--fdur:5.9s;--fdy:32px;--fdx:-12px;--fdr:-10deg"><img src="assets/img/02_ingredients/core/kurma.webp" alt="" style="--fx:140px;--fy:100px;--fr:30deg;--del:1.12s"></span></span>
-        <span class="orbit o5" style="--d:30px;--r:16deg"><span class="fl" style="--fdur:4.1s;--fdy:-36px;--fdx:14px;--fdr:14deg"><img src="assets/img/02_ingredients/green/mint.webp" alt="" style="--fx:120px;--fy:-40px;--fr:45deg;--del:1.26s"></span></span>
-      </div>
+<!-- ============ 001 — HERO ============ -->
+<section class="field field-dark hero" id="top" data-scene data-chapter="1" data-tone="dark">
+  <div class="copy">
+    <span class="eyebrow reveal d1"><s></s>Program reset · 10 hari</span>
+    <h1 class="reveal d2">Sepuluh hari.<em>Satu reset.</em></h1>
+    <p class="reveal d3">Sepuluh smoothie beku real food, satu untuk tiap hari. Gunting, tuang, blender tiga puluh detik.</p>
+    <div class="cta-row reveal d4">
+      <a href="#pesan" class="btn btn-amber">Ambil paket</a>
+      <a href="#ritual" class="btn btn-line">Lihat caranya</a>
+    </div>
+    <div class="trust reveal d5">
+      <span><i></i>Halal</span><span><i></i>Tanpa gula tambahan</span><span><i></i>Awet 6 bulan</span>
+    </div>
+  </div>
+
+  <!-- 3D stage; the 2D layer below is what shows if WebGL is unavailable -->
+  <div class="hero-stage" id="stage3d">
+    <div class="fallback2d">
+      <span class="glass-wrap"><span class="fl" style="--fdur:5.6s;--fdy:-20px"><img class="glass" src="assets/img/01_hero/hero-glass.webp" alt="Segelas smoothie segar" style="--fy:70px;--del:.45s"></span></span>
+      <span class="orbit o1" style="--d:54px;--r:-14deg"><span class="fl" style="--fdur:4.4s;--fdy:-34px;--fdx:12px;--fdr:10deg"><img src="assets/img/02_ingredients/core/nanas-potong.webp" alt="" style="--fx:-160px;--fy:-90px;--fr:-40deg;--del:.70s"></span></span>
+      <span class="orbit o2" style="--d:-38px;--r:10deg"><span class="fl" style="--fdur:5.2s;--fdy:28px;--fdx:-14px;--fdr:-9deg"><img src="assets/img/02_ingredients/berry/stroberi.webp" alt="" style="--fx:150px;--fy:-80px;--fr:35deg;--del:.84s"></span></span>
+      <span class="orbit o3" style="--d:44px;--r:12deg"><span class="fl" style="--fdur:4.8s;--fdy:-30px;--fdx:16px;--fdr:8deg"><img src="assets/img/02_ingredients/green/mentimun.webp" alt="" style="--fx:-150px;--fy:90px;--fr:-30deg;--del:.98s"></span></span>
+      <span class="orbit o4" style="--d:-50px;--r:-8deg"><span class="fl" style="--fdur:5.9s;--fdy:32px;--fdx:-12px;--fdr:-10deg"><img src="assets/img/02_ingredients/core/kurma.webp" alt="" style="--fx:140px;--fy:100px;--fr:30deg;--del:1.12s"></span></span>
+      <span class="orbit o5" style="--d:30px;--r:16deg"><span class="fl" style="--fdur:4.1s;--fdy:-36px;--fdx:14px;--fdr:14deg"><img src="assets/img/02_ingredients/green/mint.webp" alt="" style="--fx:120px;--fy:-40px;--fr:45deg;--del:1.26s"></span></span>
     </div>
   </div>
 </section>
 
-<!-- BAB 01 — RITUAL (adegan dapur, di-scrub saat scroll) -->
-<div class="ritual" data-scene id="ritual">
+<!-- ============ 002 — RITUAL (the shot is the field) ============ -->
+<div class="field field-dark ritual" data-scene id="ritual" data-chapter="2" data-tone="dark">
   <div class="ritual-sticky">
     <div class="ritual-stage" id="ritualStage">
       <video data-step="0" muted playsinline preload="none" poster="assets/video/04_freezer.jpg" data-src="assets/video/04_freezer.mp4" aria-label="Tangan mengambil pack beku dari freezer"></video>
@@ -73,36 +74,40 @@
       <img   data-step="7" src="assets/img/scene/08_gelas-di-tangan.webp" alt="Gelas smoothie di tangan">
       <div class="ritual-scrim"></div>
       <div class="ritual-caption">
-        <span class="eyebrow" id="ritualNo">Bab 01 · Langkah 1</span>
-        <b id="ritualTitle">Ambil satu pack</b>
-        <span id="ritualSub">Hari pertama dimulai di depan freezer</span>
+        <span class="eyebrow" id="ritualNo"><s></s>Bab 01 · Langkah 1</span>
+        <b id="ritualTitle">Ambil</b>
+        <i id="ritualEm">satu pack.</i>
         <div class="ritual-dots" id="ritualDots"></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- BAB 02 — BAHAN -->
-<div class="ing-scene" data-scene id="bahan">
+<!-- ============ 003 — BAHAN ============ -->
+<div class="field field-cream ing-scene" data-scene id="bahan" data-chapter="3" data-tone="light">
   <div class="ing-sticky">
     <div class="ing-field" id="ingField"></div>
-    <span class="eyebrow">Bab 02 — Yang kamu tuang tadi</span>
-    <div class="ing-count"><span id="ingNum">0</span>+</div>
-    <h2 class="sec-title">bahan asli, bukan bubuk</h2>
-    <p class="sec-lead">Buah dan sayur utuh yang ditakar jadi sepuluh resep. Tidak ada gula tambahan, tidak ada pengawet, tidak ada perisa.</p>
+    <div class="copy">
+      <span class="eyebrow"><s></s>Bab 02 · yang kamu tuang tadi</span>
+      <span class="ing-count"><span id="ingNum">0</span>+</span>
+      <h2>Buah utuh,<em>bukan bubuk.</em></h2>
+      <p>Ditakar jadi sepuluh resep. Tanpa gula tambahan, tanpa pengawet, tanpa perisa.</p>
+    </div>
   </div>
 </div>
 
-<!-- BAB 03 — GIZI -->
-<section class="nutri" data-scene>
+<!-- ============ 004 — GIZI ============ -->
+<section class="field field-clay nutri" data-scene data-chapter="4" data-tone="dark">
   <div class="wrap">
-    <span class="eyebrow kicker">Bab 03 — Gizinya</span>
-    <h2 class="sec-title">Sepuluh hari, sepuluh resep berbeda</h2>
-    <p class="sec-lead">Tidak ada satu resep pun yang terulang. Tiap hari buah dan sayur yang berbeda, jadi gizinya bervariasi — bukan itu-itu saja.</p>
+    <div class="copy">
+      <span class="eyebrow"><s></s>Bab 03 · gizinya</span>
+      <h2>Sepuluh resep.<em>Tak satu pun sama.</em></h2>
+      <p>Tiap hari buah dan sayur yang berbeda, jadi gizinya bervariasi — bukan itu-itu saja.</p>
+    </div>
 
     <div class="nutri-grid">
-      <div class="nstat"><b id="nAvg">149</b><span>kkal rata-rata per gelas</span></div>
-      <div class="nstat"><b>10</b><span>resep berbeda, satu tiap hari</span></div>
+      <div class="nstat"><b id="nAvg">149</b><span>kkal rata-rata</span></div>
+      <div class="nstat"><b>10</b><span>resep berbeda</span></div>
       <div class="nstat"><b>30+</b><span>buah &amp; sayur asli</span></div>
       <div class="nstat"><b>0 g</b><span>gula tambahan</span></div>
     </div>
@@ -112,24 +117,28 @@
   </div>
 </section>
 
-<!-- BAB 04 — PERJALANAN -->
-<div class="journey" data-scene id="perjalanan">
+<!-- ============ 005 — PERJALANAN ============ -->
+<div class="field field-dark journey" data-scene id="perjalanan" data-chapter="5" data-tone="dark">
   <div class="j-sticky">
     <div class="j-head">
-      <span class="eyebrow">Bab 04 — Perjalanan 10 hari</span>
-      <h2 class="sec-title" style="margin-bottom:6px">Empat babak rasa</h2>
-      <p class="sec-lead" style="font-size:.95rem">Urutan ini panduan, bukan aturan. Minum sesuai selera harimu.</p>
+      <div class="copy">
+        <span class="eyebrow"><s></s>Bab 04 · perjalanan 10 hari</span>
+        <h2>Empat babak.<em>Satu perjalanan.</em></h2>
+        <p>Urutan ini panduan, bukan aturan. Minum sesuai selera harimu.</p>
+      </div>
     </div>
     <div class="j-track" id="jTrack"></div>
   </div>
 </div>
 
-<!-- BAB 05 — HARI KE-10 -->
-<section class="value">
+<!-- ============ 006 — HARI KE-10 / HARGA ============ -->
+<section class="field field-cream value" data-scene data-chapter="6" data-tone="light">
   <div class="wrap">
-    <span class="eyebrow kicker" style="color:var(--amber)">Bab 05 — Hari ke-10</span>
-    <h2 class="sec-title">Tidak sekali pun kelewat</h2>
-    <p class="sec-lead">Program sehat jarang gagal karena programnya. Gagalnya karena ribet, lalu berhenti di hari ketiga. Yang ini cuma butuh satu gunting dan 30 detik — itu sebabnya sepuluh hari jadi masuk akal.</p>
+    <div class="copy">
+      <span class="eyebrow"><s></s>Bab 05 · hari ke-10</span>
+      <h2>Tidak sekali pun<em>kelewat.</em></h2>
+      <p>Program sehat jarang gagal karena programnya. Gagalnya karena ribet, lalu berhenti di hari ketiga. Yang ini cuma butuh satu gunting dan tiga puluh detik.</p>
+    </div>
     <div class="price-wrap">
       <div class="price-main" id="priceMain">Rp300.000</div>
       <div class="price-per" id="pricePer">≈ Rp30.000 per hari</div>
@@ -138,33 +147,32 @@
         <li>10 pack frozen smoothie, satu untuk tiap hari</li>
         <li>Panduan konsumsi 10 hari</li>
         <li>Tanpa gula tambahan · tanpa pengawet · bersertifikat halal</li>
-        <li>Dikirim beku ke seluruh Indonesia (ongkir dihitung terpisah)</li>
+        <li>Dikirim beku ke seluruh Indonesia (ongkir terpisah)</li>
       </ul>
-      <a href="#pesan" class="btn btn-glow" style="width:100%">Ambil Paket Reset →</a>
+      <a href="#pesan" class="btn btn-amber">Ambil Paket Reset →</a>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONI -->
-<section>
+<!-- ============ TESTIMONI + FAQ ============ -->
+<section class="field field-cream plain" data-tone="light">
   <div class="wrap">
-    <span class="eyebrow kicker">Kata mereka</span>
-    <h2 class="sec-title">Testimoni pelanggan</h2>
-    <p class="sec-lead">Bagian ini menunggu testimoni <strong>asli</strong> dari pembeli pertamamu — jangan diisi testimoni karangan.</p>
-    <div class="testi-grid">
-      <div class="testi"><span class="ph">◻ Slot testimoni 1</span><p>"Kutipan asli pelanggan, plus nama depan &amp; kota."</p></div>
-      <div class="testi"><span class="ph">◻ Slot testimoni 2</span><p>"Kutipan asli pelanggan, plus nama depan &amp; kota."</p></div>
-      <div class="testi"><span class="ph">◻ Slot testimoni 3</span><p>"Kutipan asli pelanggan, plus nama depan &amp; kota."</p></div>
+    <div class="copy">
+      <span class="eyebrow"><s></s>Kata mereka</span>
+      <h2>Belum ada.<em>Sengaja.</em></h2>
+      <p>Bagian ini menunggu testimoni <strong>asli</strong> dari pembeli pertama — bukan testimoni karangan.</p>
     </div>
-  </div>
-</section>
+    <div class="testi-grid">
+      <div class="testi"><span class="ph">◻ Slot 1</span><p>"Kutipan asli pelanggan, plus nama depan &amp; kota."</p></div>
+      <div class="testi"><span class="ph">◻ Slot 2</span><p>"Kutipan asli pelanggan, plus nama depan &amp; kota."</p></div>
+      <div class="testi"><span class="ph">◻ Slot 3</span><p>"Kutipan asli pelanggan, plus nama depan &amp; kota."</p></div>
+    </div>
 
-<!-- FAQ -->
-<section>
-  <div class="wrap" style="max-width:760px">
-    <span class="eyebrow kicker">Masih ragu?</span>
-    <h2 class="sec-title">Pertanyaan yang sering ditanya</h2>
-    <div style="margin-top:32px">
+    <div class="faq-wrap">
+      <div class="copy" style="margin-bottom:6px">
+        <span class="eyebrow"><s></s>Masih ragu?</span>
+        <h2>Tanya dulu.<em>Jawabannya di sini.</em></h2>
+      </div>
       <details><summary>Cara penyajiannya bagaimana?</summary><p>Gunting pack, tuang seluruh isinya ke blender langsung dari beku, tambah 50 g es dan 100 ml air, blender sampai halus. Air bisa diganti susu, yoghurt, air kelapa, atau oat milk.</p></details>
       <details><summary>Dikirimnya tetap beku?</summary><p>Ya. Dikemas beku dan dikirim pakai ekspedisi cold chain. Begitu sampai, langsung masuk freezer.</p></details>
       <details><summary>Tahan berapa lama?</summary><p>Hingga 6 bulan di freezer, jadi bisa distok dan diminum kapan pun.</p></details>
@@ -175,29 +183,31 @@
   </div>
 </section>
 
-<!-- CTA -->
-<section id="pesan">
+<!-- ============ PESAN ============ -->
+<section class="field field-dark order" id="pesan" data-tone="dark">
   <div class="wrap">
     <img class="cta-lineup" src="assets/img/scene/10_sepuluh-pack.webp" alt="Sepuluh pack smoothie beku">
-    <span class="eyebrow kicker">Yuk mulai</span>
-    <h2 class="sec-title">Pesan Reset 10 Hari</h2>
-    <p class="sec-lead">Isi data di bawah, klik tombol WhatsApp — pesananmu langsung terkirim ke admin lengkap dengan rinciannya.</p>
+    <div class="copy">
+      <span class="eyebrow"><s></s>Yuk mulai</span>
+      <h2>Mulai sekarang.<em>Reset 10 hari.</em></h2>
+      <p>Isi data di bawah, klik tombol WhatsApp — pesananmu langsung terkirim ke admin lengkap dengan rinciannya.</p>
+    </div>
     <form class="form-card" id="orderForm" onsubmit="return false">
-      <div class="field"><label for="nama">Nama lengkap</label><input id="nama" autocomplete="name" placeholder="Nama kamu"></div>
-      <div class="field"><label for="hp">No. WhatsApp</label><input id="hp" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
-      <div class="field"><label for="alamat">Alamat lengkap (termasuk kota &amp; kecamatan)</label><textarea id="alamat" placeholder="Jalan, no rumah, RT/RW, kelurahan, kecamatan, kota, kode pos"></textarea></div>
-      <div class="field"><label for="qty">Jumlah paket</label>
-        <div class="qty-row"><input id="qty" type="number" min="1" value="1"><span style="color:var(--soft);font-size:.92rem">× Reset 10 Hari</span></div>
+      <div class="field-row"><label for="nama">Nama lengkap</label><input id="nama" autocomplete="name" placeholder="Nama kamu"></div>
+      <div class="field-row"><label for="hp">No. WhatsApp</label><input id="hp" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
+      <div class="field-row"><label for="alamat">Alamat lengkap</label><textarea id="alamat" placeholder="Jalan, no rumah, RT/RW, kelurahan, kecamatan, kota, kode pos"></textarea></div>
+      <div class="field-row"><label for="qty">Jumlah paket</label>
+        <div class="qty-row"><input id="qty" type="number" min="1" value="1"><span>× Reset 10 Hari</span></div>
       </div>
       <div class="sum">
         <div>Reset 10 Hari × <span id="sumQty">1</span></div>
         <div class="total"><span>Subtotal</span><span id="sumTotal">Rp300.000</span></div>
-        <small style="color:var(--soft)">Belum termasuk ongkir cold chain — dikonfirmasi admin.</small>
+        <small>Belum termasuk ongkir cold chain — dikonfirmasi admin.</small>
       </div>
-      <a id="waBtn" class="btn btn-wa" href="#" style="width:100%">💬 Pesan via WhatsApp</a>
+      <a id="waBtn" class="btn btn-wa" href="#" style="width:100%">Pesan via WhatsApp</a>
       <div class="pay">
         <div class="qris">QRIS<br>taruh gambar<br>di sini</div>
-        <div><strong>Bayar via QRIS</strong><br><small style="color:var(--soft)">Setelah klik WhatsApp, admin kirim QRIS. Scan, bayar, kirim bukti. Pesanan diproses &amp; dikirim.</small></div>
+        <div><strong>Bayar via QRIS</strong><small>Setelah klik WhatsApp, admin kirim QRIS. Scan, bayar, kirim bukti. Pesanan diproses &amp; dikirim.</small></div>
       </div>
       <p class="note">Dengan memesan, kamu setuju order diproses via WhatsApp. Ongkir ditanggung pembeli.</p>
     </form>
@@ -206,7 +216,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="brand"><span class="mark"></span><span>Pasar Anak Buah</span></div>
+    <div class="brand">Pasar Anak Buah <i>beku</i></div>
     <p>Frozen smoothie real food · tanpa gula tambahan · bersertifikat halal</p>
     <p class="fine">WhatsApp: <span id="waText">—</span></p>
   </div>

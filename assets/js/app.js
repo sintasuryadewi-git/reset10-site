@@ -35,15 +35,16 @@ const ING = [
  ["berry/bit",94,54,9],["berry/markisa",64,8,9],["cocoa/kakao",38,52,10],["cocoa/cokelat",84,84,9],["cocoa/flaxseed",52,94,9]
 ];
 
+/* two lines each: roman, then italic in the accent — the reference pattern */
 const RITUAL = [
-  ["Ambil satu pack",   "Hari pertama dimulai di depan freezer"],
-  ["Buah beku utuh",    "Bukan bubuk, bukan sirup. Irisan buah asli"],
-  ["Satu gunting",      "Tanpa kupas, tanpa potong, tanpa timbang"],
-  ["Tuang semuanya",    "Langsung dari beku, ke dalam blender"],
-  ["Tambah 100 ml air", "Atau susu, yoghurt, air kelapa, oat milk"],
-  ["Blender 30 detik",  "Itu saja. Tidak ada langkah lain"],
-  ["Tuang ke gelas",    "Selesai. Cucian cuma satu blender"],
-  ["Teguk pertama",     "Ternyata seenak ini"]
+  ["Ambil",   "satu pack."],
+  ["Buah beku", "utuh."],
+  ["Satu",    "gunting."],
+  ["Tuang",   "semuanya."],
+  ["Tambah",  "seratus mililiter."],
+  ["Blender", "tiga puluh detik."],
+  ["Tuang",   "ke gelas."],
+  ["Teguk",   "pertama."]
 ];
 
 const $ = id => document.getElementById(id);
@@ -52,13 +53,6 @@ const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.documentElement.classList.add("js");
-
-/* intro curtain: play once, then take it out of the DOM */
-const intro = $("intro");
-if (intro){
-  if (reduced) intro.remove();
-  else setTimeout(() => intro.remove(), 1500);
-}
 
 /* ---------- apply config ---------- */
 $("waText").textContent = "+" + CFG.wa;
@@ -167,6 +161,44 @@ function buildWa(){
 ["nama","hp","alamat","qty"].forEach(id => $(id).addEventListener("input", buildWa));
 buildWa();
 
+/* ---------- chapter index, pinned to the right edge ---------- */
+const chapters = [...document.querySelectorAll("[data-chapter]")]
+  .sort((a, b) => +a.dataset.chapter - +b.dataset.chapter);
+const idxEl = $("idx"), idxNum = $("idxNum"), idxOf = $("idxOf"), navEl = $("nav"), hdrEl = $("hdr");
+$("idxTicks").innerHTML = chapters.map(() => "<i></i>").join("");
+const idxTicks = [...$("idxTicks").children];
+const pad2 = n => String(n).padStart(2, "0");
+let idxAt = -1;
+
+/* Which field is under a given height of the viewport? Both the index and the
+   header have to flip between light and dark as the chapters pass under them. */
+const toneAt = y => {
+  let tone = "dark";
+  for (const el of document.querySelectorAll("[data-tone]")){
+    const r = el.getBoundingClientRect();
+    if (r.top <= y && r.bottom > y) tone = el.dataset.tone;
+  }
+  return tone;
+};
+
+function updateChrome(){
+  const mid = innerHeight / 2;
+  let at = 0;
+  for (let i = 0; i < chapters.length; i++){
+    const r = chapters[i].getBoundingClientRect();
+    if (r.top <= mid && r.bottom > mid) at = i;
+  }
+  if (at !== idxAt){
+    idxAt = at;
+    idxNum.textContent = "00" + (at + 1);
+    idxOf.textContent  = pad2(at + 1) + "/" + pad2(chapters.length);
+    idxTicks.forEach((t, i) => t.classList.toggle("on", i === at));
+  }
+  idxEl.classList.toggle("on-light", toneAt(mid) === "light");
+  navEl.classList.toggle("on-light", toneAt(34) === "light");
+  hdrEl.classList.toggle("solid", scrollY > 80);
+}
+
 /* ---------- scroll engine ---------- */
 const scenes = [...document.querySelectorAll("[data-scene]")];
 const journey = document.querySelector(".journey");
@@ -232,9 +264,9 @@ function frame(){
         }
       }
       ritualDots.forEach((d, i) => d.classList.toggle("on", i <= step));
-      $("ritualNo").textContent = `Bab 01 · Langkah ${step + 1}`;
+      $("ritualNo").innerHTML = `<s></s>Bab 01 · langkah ${step + 1}`;
       $("ritualTitle").textContent = RITUAL[step][0];
-      $("ritualSub").textContent   = RITUAL[step][1];
+      $("ritualEm").textContent    = RITUAL[step][1];
     }
     if (el.classList.contains("hero") && window.__hero3d){
       window.__hero3d.setScroll(p);
@@ -266,6 +298,7 @@ function frame(){
       journey.classList.toggle("cocoa", w === "cocoa");
     }
   }
+  updateChrome();
   ticking = false;
 }
 let ticking = false;
@@ -277,6 +310,7 @@ if (reduced){
   blendImgs.forEach(im => im.style.opacity = (+im.dataset.step === 0) ? 1 : 0);
   ritualImgs[0].style.opacity = 1; ritualDots[0].classList.add("on");
   vidsArmed = true;   // posters stand in; no video is downloaded
+  updateChrome();
 } else {
   addEventListener("scroll", onScroll, {passive:true});
   addEventListener("resize", onScroll);
