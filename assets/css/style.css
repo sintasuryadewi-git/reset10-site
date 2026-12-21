@@ -83,11 +83,9 @@ h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0}
 .strip{background:var(--dark);color:#D8C7B6;text-align:center;font-size:10.5px;
   letter-spacing:.11em;text-transform:uppercase;padding:9px 16px}
 .strip b{color:var(--amber);font-weight:600}
-header{position:sticky;top:0;z-index:60;transition:background .4s ease,color .4s ease}
-header.solid{background:rgba(36,28,32,.78);backdrop-filter:blur(14px)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:58px;color:#F6EEE4;
-  transition:color .4s ease}
-.nav.on-light{color:var(--ink)}
+header{position:sticky;top:0;z-index:60;background:var(--dark);transition:background .4s ease}
+header.solid{background:rgba(36,28,32,.86);backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:58px;color:#F6EEE4}
 .brand{font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:0}
 .brand i{font-style:italic;opacity:.55;font-size:12.5px;margin-left:3px}
 .navlink{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8;

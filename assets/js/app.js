@@ -183,10 +183,11 @@ const toneAt = y => {
 
 function updateChrome(){
   const mid = innerHeight / 2;
+  // the last chapter whose top has passed the middle of the screen — this also
+  // holds the final number through the sections that carry no chapter of their own
   let at = 0;
   for (let i = 0; i < chapters.length; i++){
-    const r = chapters[i].getBoundingClientRect();
-    if (r.top <= mid && r.bottom > mid) at = i;
+    if (chapters[i].getBoundingClientRect().top <= mid) at = i;
   }
   if (at !== idxAt){
     idxAt = at;
@@ -195,7 +196,6 @@ function updateChrome(){
     idxTicks.forEach((t, i) => t.classList.toggle("on", i === at));
   }
   idxEl.classList.toggle("on-light", toneAt(mid) === "light");
-  navEl.classList.toggle("on-light", toneAt(34) === "light");
   hdrEl.classList.toggle("solid", scrollY > 80);
 }
 
