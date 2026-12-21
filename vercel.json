@@ -1,12 +1,10 @@
 {
   "headers": [
     {
-      "comment": "images and video never change under the same name",
       "source": "/assets/:kind(img|video)/:path*",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "comment": "code is edited in place, so it must be revalidated every visit",
       "source": "/assets/:kind(css|js)/:path*",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
