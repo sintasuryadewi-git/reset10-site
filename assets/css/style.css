@@ -213,7 +213,10 @@ a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible
   .hero-grid{grid-template-columns:1fr;gap:26px}
   /* an explicit width: auto margins on a grid item cancel stretch, and every
      child here is absolute, so a max-width alone collapses the stage to 0 */
-  .hero-stage{width:min(330px,78vw);max-width:none;margin:0 auto;order:-1}
+  .hero-stage{width:min(460px,96vw);max-width:none;margin:0 auto;order:-1}
+  .hero{min-height:0;padding:14px 0 34px}
+  .hero-grid{gap:4px}
+  .hero h1{font-size:clamp(2.3rem,10.5vw,3.2rem);margin:10px 0 14px}
   .cube-row{grid-template-columns:repeat(2,1fr)}
   .facts,.testi-grid{grid-template-columns:1fr}
   .ing-scene{height:220vh} .blend-scene{height:200vh} .journey{height:420vh}
@@ -282,7 +285,11 @@ a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible
 @media(max-width:880px){
   .nutri-grid{grid-template-columns:repeat(2,1fr)}
   .ritual{height:360vh}
-  .ritual-stage{aspect-ratio:3/4;width:94vw}
+  /* full-bleed on a phone: the shot is the stage, no card floating on cream */
+  .ritual-sticky{height:100svh}
+  .ritual-stage{aspect-ratio:auto;width:100vw;height:100svh;border-radius:0;box-shadow:none;animation:none}
+  .ritual-scrim{height:62%}
+  .ritual-caption{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
   .kcal-chart{height:170px}
   .kbar b{font-size:.6rem}
   .kbar i{font-size:.58rem}

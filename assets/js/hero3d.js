@@ -86,7 +86,7 @@ export function initHero3D(mount, opts = {}){
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // pull the camera back on narrow screens so nothing gets cropped
-    camera.position.z = w < 620 ? 8.2 : 6.4;
+    camera.position.z = w < 620 ? 7.1 : 6.4;
     camera.updateProjectionMatrix();
   }
 

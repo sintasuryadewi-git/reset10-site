@@ -67,7 +67,25 @@ $("pricePer").textContent = "≈ " + rupiah(Math.round(CFG.price / 10)) + " per 
 
 /* ---------- build: bahan ---------- */
 const field = $("ingField");
-ING.forEach(([p, x, y, s], i) => {
+// On a phone the headline fills the middle of the screen, so anything landing
+// there sits on top of the words. Push those out to the edge of a safe ellipse
+// and enlarge what is left, the way the reference sites stage one big object.
+const narrow = innerWidth < 880;
+const SAFE = [0.56, 0.46];                       // half-extents, as a fraction of the scene
+const place = (x, y) => {
+  if (!narrow) return [x, y];
+  const nx = (x - 50) / (SAFE[0] * 100), ny = (y - 50) / (SAFE[1] * 100);
+  const d = Math.hypot(nx, ny);
+  if (d >= 1) return [x, y];
+  const f = d < 1e-3 ? 1 / 1e-3 : 1 / d;         // ride it out to the boundary
+  return [
+    Math.max(2, Math.min(90, 50 + (x - 50) * f)),
+    Math.max(2, Math.min(90, 50 + (y - 50) * f))
+  ];
+};
+ING.forEach(([p, x0, y0, s0], i) => {
+  const [x, y] = place(x0, y0);
+  const s = narrow ? s0 * 1.55 : s0;
   const im = document.createElement("img");
   im.src = `assets/img/02_ingredients/${p}.webp`;
   im.alt = "";
@@ -195,7 +213,9 @@ function frame(){
         const im = ritualImgs[i];
         let op = 0, k = 0;
         if (i === step){
-          op = local > FADE ? 1 - (local - FADE) / (1 - FADE) : 1;
+          // the final shot has nothing to hand over to, so it must not fade out
+          const handsOver = i < ritualImgs.length - 1;
+          op = (handsOver && local > FADE) ? 1 - (local - FADE) / (1 - FADE) : 1;
           k  = local;
         } else if (i === step + 1 && local > FADE){
           op = (local - FADE) / (1 - FADE);
