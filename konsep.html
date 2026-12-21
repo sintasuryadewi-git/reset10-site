@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Konsep — tata letak baru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --amber:#E8A557; --cream:#F2EADD; --dark:#241C20;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#111;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body.alt{--serif:"Instrument Serif",Georgia,serif}
+
+/* --- the switcher is scaffolding for this review, not part of the design --- */
+.sw{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex;gap:6px;background:rgba(20,16,18,.82);backdrop-filter:blur(14px);padding:6px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14)}
+.sw button{font:500 12px/1 var(--sans);letter-spacing:.04em;color:#fff;background:transparent;border:0;
+  padding:9px 15px;border-radius:999px;cursor:pointer}
+.sw button[aria-pressed="true"]{background:var(--amber);color:#2A2126}
+
+/* --- one chapter = one full colour field --- */
+.ch{position:relative;height:100svh;overflow:hidden;isolation:isolate}
+.ch.dark{background:var(--dark);color:#fff}
+.ch.cream{background:var(--cream);color:#241C20}
+.ch.clay{background:#7C3B23;color:#fff}
+
+/* fixed chrome, deliberately tiny */
+.bar{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 18px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+.bar .lock{font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none;opacity:1}
+.bar .lock i{font-style:italic;opacity:.6;font-size:12px}
+
+/* the object: huge, low, cropped by the frame */
+.obj{position:absolute;z-index:1;left:50%;bottom:-6%;transform:translateX(-50%);
+  width:108%;max-width:none;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.ch.cream .obj{filter:drop-shadow(0 32px 48px rgba(60,40,30,.22))}
+.obj.left{left:-6%;transform:none;width:86%}
+.obj.small{width:72%;bottom:-2%}
+
+/* the type block: tucked to one side, never centred */
+.copy{position:absolute;z-index:3;bottom:16%;left:22px;right:40%;}
+.copy.right{left:auto;right:22px;left:38%;text-align:right}
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;
+  opacity:.74;margin-bottom:10px}
+.copy.right .eyebrow{justify-content:flex-end}
+.eyebrow s{width:14px;height:1px;background:var(--amber);display:block;text-decoration:none}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,13vw,3.6rem);line-height:.92;margin:0;letter-spacing:-.01em}
+h2 em{display:block;font-style:italic;color:var(--amber);font-weight:400}
+.ch.cream h2 em{color:#B4612C}
+.copy p{font-size:11.5px;line-height:1.55;opacity:.68;margin:14px 0 0;max-width:30ch}
+.copy.right p{margin-left:auto}
+
+/* the persistent index, always the same spot */
+.idx{position:absolute;z-index:4;right:16px;top:50%;transform:translateY(-50%);text-align:right;opacity:.6}
+.idx b{font-family:var(--serif);font-size:13px;font-weight:500;display:block;letter-spacing:.05em}
+.idx .ticks{display:flex;flex-direction:column;gap:4px;align-items:flex-end;margin:9px 0}
+.idx .ticks i{display:block;width:12px;height:1.5px;background:currentColor;opacity:.3}
+.idx .ticks i.on{opacity:1;background:var(--amber);width:20px}
+.idx small{font-size:9px;letter-spacing:.12em}
+
+.note{background:#15110f;color:#CDBFB4;font-size:13px;line-height:1.6;padding:34px 22px 120px}
+.note b{color:#fff;font-family:var(--serif);font-size:17px;font-weight:500;display:block;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<section class="ch dark">
+  <div class="bar"><span class="lock">Pasar Anak Buah <i>beku</i></span><span>01 — Ritual</span></div>
+  <img class="obj" src="assets/img/01_hero/hero-glass.webp" alt="">
+  <div class="copy">
+    <span class="eyebrow"><s></s>Program · 10 hari</span>
+    <h2>Sepuluh hari.<em>Satu reset.</em></h2>
+    <p>Buah beku utuh, satu pack tiap pagi. Gunting, tuang, blender tiga puluh detik.</p>
+  </div>
+  <div class="idx"><b>001</b><span class="ticks"><i class="on"></i><i></i><i></i></span><small>01/03</small></div>
+</section>
+
+<section class="ch cream">
+  <div class="bar"><span class="lock">Pasar Anak Buah <i>beku</i></span><span>02 — Bahan</span></div>
+  <img class="obj left" src="assets/img/02_ingredients/core/nanas-utuh.webp" alt="">
+  <img class="obj small" style="left:auto;right:-10%;transform:none;width:58%;bottom:4%" src="assets/img/02_ingredients/green/mentimun.webp" alt="">
+  <div class="copy right">
+    <span class="eyebrow"><s></s>25+ bahan utuh</span>
+    <h2>Buah utuh,<em>bukan bubuk.</em></h2>
+    <p>Ditakar jadi sepuluh resep. Tanpa gula tambahan, tanpa pengawet, tanpa perisa.</p>
+  </div>
+  <div class="idx"><b>002</b><span class="ticks"><i></i><i class="on"></i><i></i></span><small>02/03</small></div>
+</section>
+
+<section class="ch clay">
+  <div class="bar"><span class="lock">Pasar Anak Buah <i>beku</i></span><span>03 — Hari ketiga</span></div>
+  <img class="obj" src="assets/img/05_glasses/gelas-matahari.webp" alt="">
+  <div class="copy">
+    <span class="eyebrow"><s></s>131 kkal · tanpa gula</span>
+    <h2>Hari ketiga.<em>Mango Sunrise.</em></h2>
+    <p>Nanas, melon, wortel, jahe, kurma. Satu pack, satu gelas, satu pagi.</p>
+  </div>
+  <div class="idx"><b>003</b><span class="ticks"><i></i><i></i><i class="on"></i></span><small>03/03</small></div>
+</section>
+
+<div class="note">
+  <b>Ini hanya tata letaknya.</b>
+  Belum ada animasi, belum ada 3D — sengaja. Yang ingin kutunjukkan dulu: tipografi dua baris (tegak lalu miring berwarna), teks kecil yang menepi dan berganti sisi, objek raksasa yang terpotong tepi layar, satu bidang warna penuh yang berganti tiap bab, dan nomor bab yang menetap di kanan. Tombol di bawah mengganti jenis hurufnya.
+</div>
+
+<div class="sw">
+  <button data-f="playfair" aria-pressed="true">Playfair</button>
+  <button data-f="instrument" aria-pressed="false">Instrument</button>
+</div>
+
+<script>
+  const btns = [...document.querySelectorAll(".sw button")];
+  btns.forEach(b => b.addEventListener("click", () => {
+    document.body.classList.toggle("alt", b.dataset.f === "instrument");
+    btns.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  }));
+</script>
+</body>
+</html>
