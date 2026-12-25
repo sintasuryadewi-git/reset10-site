@@ -2,9 +2,18 @@
 
 Landing page untuk program 10 Days Detox (smoothie buah beku siap blender).
 
-- `index.html` — satu halaman, scroll-driven storytelling
-- `assets/js/hero3d.light.js` — hero 3D (three.js), dipakai saat disajikan lewat http
-- `assets/js/hero3d.inline.js` — versi tekstur ter-inline, dipakai saat file dibuka langsung dari disk
-- `assets/video/` — 4 klip ritual yang di-scrub mengikuti scroll
+Vite + React + TypeScript, GSAP ScrollTrigger dan Lenis. Struktur dan gerak
+diambil dari template **deep-end** (uberdesigner); warna, huruf dan tombolnya
+milik Pasar Anak Buah — lihat `brand/style.json`.
 
-Static site. Tidak ada build step.
+```bash
+npm install
+npm run dev      # http://localhost:5629
+npm run build    # tsc --noEmit && vite build  -> dist/
+```
+
+- `src/content.ts` — semua teks, angka dan slot gambar ada di sini
+- `brand/style.json` — warna, huruf, skala tipografi dan catatan kontras
+- `legacy/` — situs statis versi sebelumnya, tidak ikut ter-deploy
+
+Ganti sebelum iklan jalan: `order.wa`, `order.price`, dan gambar QRIS.

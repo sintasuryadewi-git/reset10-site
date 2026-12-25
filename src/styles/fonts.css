@@ -1,0 +1,13 @@
+/* Pasar Anak Buah ships its own fonts, self-hosted through @fontsource so the
+   page makes no third-party request on an ad landing page. Licences travel with
+   the packages (each @fontsource package ships its own LICENSE) and are listed
+   in brand/style.json.
+
+   Playfair Display — display, and its italic is the brand's accent voice.
+   Hanken Grotesk   — body, labels and every small line. */
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import '@fontsource/hanken-grotesk/400.css';
+@import '@fontsource/hanken-grotesk/500.css';
+@import '@fontsource/hanken-grotesk/600.css';
+@import '@fontsource/hanken-grotesk/700.css';

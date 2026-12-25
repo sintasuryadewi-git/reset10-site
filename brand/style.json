@@ -1,0 +1,69 @@
+{
+  "brand": "Pasar Anak Buah",
+  "sources": [
+    "reset10-site/assets/css/style.css — the brand's own stylesheet, read 2026-12-25 (stated values, highest trust)",
+    "https://reset10-site.vercel.app — the live site built from that stylesheet"
+  ],
+  "roles": {
+    "ground": "#F2EADD",
+    "surface": "#E9DFCE",
+    "text": "#241C20",
+    "text-muted": "#6B5C52",
+    "line": "#241C201F",
+    "accent": "#D98E4A",
+    "on-accent": "#241C20",
+    "accent-2": "#E8A557",
+    "danger": "#8A3B1E",
+    "display-font": "Playfair Display",
+    "text-font": "Hanken Grotesk",
+    "label-font": "Hanken Grotesk",
+    "radius": "14px",
+    "radius-control": "12px",
+    "radius-pill": "999px",
+    "shadow": null
+  },
+  "palette": [
+    { "name": "Espresso", "value": "#241C20" },
+    { "name": "Espresso light", "value": "#332830" },
+    { "name": "Clay", "value": "#8A3B1E" },
+    { "name": "Clay deep", "value": "#A05627" },
+    { "name": "Amber", "value": "#E8A557" },
+    { "name": "Amber light", "value": "#F3DFC4" },
+    { "name": "Ghost", "value": "#8D8579" }
+  ],
+  "gradients": [],
+  "fonts": [
+    { "family": "Playfair Display", "role": "display", "source": "free: self-hosted via @fontsource-variable/playfair-display (OFL)", "weights": [400, 500, 600], "styles": ["normal", "italic"], "scripts": ["latin", "latin-ext", "cyrillic"] },
+    { "family": "Hanken Grotesk", "role": "text", "source": "free: self-hosted via @fontsource/hanken-grotesk (OFL)", "weights": [400, 500, 600, 700], "scripts": ["latin", "latin-ext"] }
+  ],
+  "type_scale": {
+    "display": "clamp(47px, 9.9vw, 159px)/0.89/-0.012em",
+    "h2": "clamp(45px, 8.4vw, 138px)/0.91",
+    "lead": "clamp(19px, 2.2vw, 30px)/1.05",
+    "body": "16/1.6",
+    "small": "12.5/1.6",
+    "label": "10/1/0.15em uppercase"
+  },
+  "motion": {
+    "ease": ["cubic-bezier(0.16, 1, 0.3, 1)", "cubic-bezier(0.65, 0, 0.35, 1)"],
+    "short": "220ms",
+    "long": "900ms",
+    "character": "unhurried, weighty, nothing springs"
+  },
+  "ui_rules": "No window chrome. Panels sit flat on the ground with a hairline in `line`. Labels are 10px uppercase letterspaced in the text font, never in the display face. The display italic is the brand's annotation voice: it sets the second line of every two-line heading and every aside. It is never rotated and never imitates handwriting.",
+  "imagery": "Warm kitchen daylight, slow-living rural feel but still urban. Hands and product only, no faces. Fruit is photographed whole or sliced, never as powder or syrup. Packs are shown without a readable label, because the branded pack does not exist yet.",
+  "look": { "tone": "light", "temperature": "warm", "type": "serif", "corners": "soft", "density": "airy", "feel": ["warm", "unhurried", "premium", "honest"] },
+  "logo": null,
+  "given": ["ground", "surface", "text", "text-muted", "accent-2", "display-font", "text-font", "palette", "imagery"],
+  "derived": ["accent", "on-accent", "accent-deep", "danger", "line", "ghost", "radius", "radius-control", "motion", "label-font"],
+  "notes": [
+    "The brand had no mid-tone field colour: its clay #7C3B23 is too dark to carry dark text. `accent` #D98E4A was derived by lightening that clay within its own hue until espresso text reads on it at 6.275 : 1.",
+    "accent-deep started at the brand's #B4612C, which gave only 3.753 : 1 on the ground — below the 4.5 floor for reading text. Darkened within its hue to #A05627 (4.562 : 1).",
+    "ghost (the unfilled words in the manifesto, before the scroll paints them) started at #D3C6B4 and gave 1.406 : 1. Darkened to #8D8579 (3.052 : 1) so the unpainted state is still legible at display size.",
+    "The brand has no handwriting face. The deep-end template's Permanent Marker scribbles were replaced by the display italic, unrotated; marked derived.",
+    "The brand has no monospace face. The template's Space Mono labels became the text font at 10–11px, uppercase, letterspaced 0.14–0.16em.",
+    "Playfair Display is far wider than the template's condensed Big Shoulders Display, so every display size was scaled to roughly 53% of the template's maximum and set in sentence case, which is the brand's own voice. Structure and motion are unchanged.",
+    "No logo file exists yet: the wordmark is set in Playfair Display, 'Pasar Anak Buah' with 'beku' in italic. A real mark should replace it before print.",
+    "Fonts are self-hosted rather than loaded from Google Fonts, so the ad landing page makes no third-party request."
+  ]
+}

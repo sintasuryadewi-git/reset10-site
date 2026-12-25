@@ -1,0 +1,98 @@
+/*
+  VOICE   warm, unhurried, premium — a frozen-fruit brand, not a gym programme
+  IDEA    ten packs, ten mornings: a timetable, a ritual, a shelf of ingredients
+  COLOUR  cream + clay + espresso; amber as the accent, a deeper clay as the spark
+  TYPE    Playfair Display (display + its italic as the accent voice) / Hanken Grotesk
+  LAYOUT  fixed left rail, full-bleed bands, giant type that runs to the edges
+  BRAND   values come from brand/style.json — never set a colour or font elsewhere
+*/
+:root {
+  --chalk: #e9dfce;
+  --paper: #f2eadd;
+  --ink: #241c20;
+  --ink-2: #332830;
+  --accent: #d98e4a;
+  --accent-deep: #a05627;
+  --tea: #f3dfc4;
+  --clay: #8a3b1e;
+  --ghost: #8d8579;
+  --mute: #6b5c52;
+  --amber: #e8a557;
+
+  --rail: 48px;
+  --pad: clamp(20px, 4vw, 64px);
+  --display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --sans: 'Hanken Grotesk', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  /* the brand has no handwriting face: its annotation voice is the display italic */
+  --marker: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  /* and no mono face: small labels are the text font, letterspaced */
+  --mono: 'Hanken Grotesk', system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.5 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--tea); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.page { padding-left: var(--rail); }
+.band { padding: clamp(80px, 11vw, 180px) var(--pad); position: relative; }
+
+/* Handwritten overlay word */
+.scribble {
+  font-family: var(--marker);
+  font-style: italic;
+  color: var(--accent-deep);
+  font-size: clamp(15px, 1.9vw, 26px);
+  line-height: 1;
+  transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+.scribble--light { color: var(--tea); }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 20px; border-radius: 999px;
+  font: 700 15px/1 var(--sans); letter-spacing: -0.01em;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.25);
+  transition: transform .5s var(--ease), background .3s, color .3s;
+}
+.pill:hover { transform: translateY(-2px); }
+.pill--accent { background: var(--accent); color: #fff; }
+.pill--accent:hover { background: var(--ink); color: var(--paper); }
+
+/* Media + placeholders */
+.media { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph { position: relative; overflow: hidden; }
+.ph--green { background: #02a95c; }
+.ph--tea { background: #c3f0b9; }
+.ph--forest { background: #0a3a24; }
+.ph--clay { background: #87290f; }
+.ph--sand { background: #e8dfc6; }
+.ph--mint { background: #7fdca0; }
+
+@media (max-width: 760px) {
+  :root { --rail: 0px; }
+  body { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
